@@ -4,7 +4,6 @@
 
 # Module
 import customtkinter as ctk
-
 from src.ui.calculator_window import CalculatorWindow
 
 

@@ -1,78 +1,79 @@
-# Python Calculator
+# Fake Quantum Calculator
 
-Projet personnel réalisé en Python pour pratiquer et approfondir les concepts de POO.
+A personal Python project developed to practice and deepen my understanding of Object-Oriented Programming (OOP).
 
-Le projet a évolué progressivement : d'une calculatrice en console vers une application graphique capable d'analyser des expressions mathématiques, de respecter les priorités opératoires et de conserver un historique des calculs.
+The project evolved progressively from a command-line calculator into a graphical application capable of parsing mathematical expressions, respecting operator precedence, and maintaining a calculation history.
 
-L'objectif principal est l'apprentissage : comprendre les choix de conception, améliorer la qualité du code et gagner progressivement en autonomie.
+The main goal is learning: understanding design decisions, improving code quality, and gradually becoming more independent as a developer.
 
-## Objectifs
+## Objectives
 
-Ce projet permet de travailler notamment sur :
+This project provides an opportunity to work on several programming concepts:
 
-- Programmation orientée objet (POO)
-- Héritage et polymorphisme
-- Pattern Factory
-- Séparation des responsabilités
-- Exceptions personnalisées
-- Analyse et parsing d'expressions mathématiques
-- Priorités
-- Interface graphique avec CustomTkinter
-- Gestion d'un historique des calculs
-- Gestion des erreurs et validation des expressions
+- Object-Oriented Programming (OOP)
+- Inheritance and polymorphism
+- Factory Pattern
+- Separation of concerns
+- Custom exceptions
+- Mathematical expression analysis and parsing
+- Operator precedence
+- Graphical user interface with CustomTkinter
+- Calculation history management
+- Error handling and expression validation
 
 ## Versions
 
-### V1 — Calculatrice console
+### V1 — Command-Line Calculator
 
-Première version consacrée à la logique métier et aux bases de la programmation orientée objet.
+The first version focused on business logic and the fundamentals of Object-Oriented Programming.
 
-Fonctionnalités :
+Features:
 
 - Addition
-- Soustraction
+- Subtraction
 - Multiplication
 - Division
-- Gestion des erreurs de calcul
-- Exceptions personnalisées
-- Création des opérations avec le pattern Factory
-- Exécution de plusieurs calculs successifs
-- Interface en ligne de commande
+- Calculation error handling
+- Custom exceptions
+- Operation creation using the Factory Pattern
+- Execution of multiple consecutive calculations
+- Command-line interface
 
-Exemples :
+Examples:
 
 ```text
-Calcul : 5 + 7
-Résultat : 12
+Calculation: 5 + 7
+Result: 12
 
-Calcul : 10 / 2
-Résultat : 5
+Calculation: 10 / 2
+Result: 5
 
-Calcul : 25 * 4
-Résultat : 100
+Calculation: 25 * 4
+Result: 100
 ```
 
-### V2 — Interface graphique
+### V2 — Graphical Interface
 
-Création d'une interface graphique avec CustomTkinter afin d'utiliser la calculatrice sans passer directement par le terminal.
+Development of a graphical interface using CustomTkinter, allowing users to operate the calculator without directly interacting with the terminal.
 
-Fonctionnalités :
+Features:
 
-- Interface graphique personnalisée
-- Boutons numériques et opérateurs
-- Affichage de l'expression saisie
-- Affichage du résultat
-- Effacement complet et suppression du dernier caractère
-- Gestion des erreurs dans l'interface
-- Historique des calculs réussis
-- Possibilité de poursuivre un calcul à partir du résultat précédent
-> PS : Pour le calcul, j'ai utilisé **eval()**. Pour la prochaine version, un système d'analyse syntaxique (**parser**) complet sera implémenté.
+- Custom graphical interface
+- Numeric and operator buttons
+- Display of the entered expression
+- Result display
+- Clear all and delete last character functionality
+- Error handling within the interface
+- History of successful calculations
+- Ability to continue a calculation using the previous result
 
-### V3 — Analyse des expressions mathématiques
+> **Note:** Python's `eval()` function was initially used to evaluate expressions. A complete syntax analysis system (parser) is planned for the next version.
 
-Ajout d'un parseur permettant de saisir des expressions plus complètes, sans limiter chaque calcul à deux nombres et un opérateur.
+### V3 — Mathematical Expression Parsing
 
-Exemples :
+Introduction of an expression parser allowing users to enter more complex mathematical expressions, without limiting each calculation to two numbers and one operator.
+
+Examples:
 
 ```text
 5 + 7 * 2
@@ -80,27 +81,27 @@ Exemples :
 10 / 2 + 3
 ```
 
-Le parseur analyse l'expression et respecte les priorités opératoires, notamment :
+The parser analyzes each expression and respects operator precedence, including:
 
-- Les parenthèses
-- La multiplication et la division avant l'addition et la soustraction
-- L'évaluation des opérations dans le bon ordre
+- Parentheses
+- Multiplication and division before addition and subtraction
+- Correct evaluation order of operations
 
-Cette partie utilise un `ExpressionParser` dédié, qui s'appuie sur les services et les classes d'opérations du projet.
+This component uses a dedicated `ExpressionParser`, which relies on the project's services and operation classes.
 
-**Remarque :** le parseur a été développé avec l'aide de l'IA. Son fonctionnement général est compris, mais certains détails de son implémentation restent à approfondir dans le cadre de ma compréhension.
+**Note:** The parser was developed with the assistance of AI. I understand its overall functionality, but some implementation details still need further exploration as part of my learning process.
 
 ## Architecture
 
-Le projet sépare l'interface graphique, l'analyse des expressions, les opérations mathématiques et les services métier.
+The project separates the graphical interface, expression parsing, mathematical operations, and business logic.
 
 ```text
-calculatrice/
+calculator/
 │
 ├── main.py
 │
 ├── img/
-│   └── exemple
+│   └── example
 │
 ├── src/
 │   ├── operations/
@@ -129,53 +130,53 @@ calculatrice/
     └── test_history.py
 ```
 
-*Cette arborescence représente l'organisation cible : les fichiers affichés doivent correspondre aux fichiers réellement présents dans le dépôt.*
+*This directory structure represents the intended architecture. The listed files should match the actual files present in the repository.*
 
-### Rôle des principaux composants
+### Main Components
 
-- **`main.py`** : point d'entrée de l'application graphique.
-- **`CalculatorWindow`** : gère l'interface graphique et les interactions de l'utilisateur.
-- **`ExpressionParser`** : analyse les expressions, identifie les opérateurs et organise leur évaluation en respectant les priorités opératoires.
-- **`OperationFactory`** : crée l'opération correspondant à un opérateur donné.
-- **`Calculator`** : exécute une opération.
-- **`Operation`** : définit l'interface commune aux différentes opérations mathématiques.
-- **`CalculatorException`** : fournit une classe de base pour les exceptions personnalisées.
+- **`main.py`**: Application entry point.
+- **`CalculatorWindow`**: Handles the graphical interface and user interactions.
+- **`ExpressionParser`**: Analyzes expressions, identifies operators, and organizes their evaluation according to operator precedence.
+- **`OperationFactory`**: Creates the operation corresponding to a given operator.
+- **`Calculator`**: Executes mathematical operations.
+- **`Operation`**: Defines the common interface for different mathematical operations.
+- **`CalculatorException`**: Provides a base class for custom exceptions.
 
-## Fonctionnement général
+## General Workflow
 
 ```text
-Utilisateur
-    |
-    v
+User
+  |
+  v
 main.py
-    |
-    v
+  |
+  v
 CalculatorWindow
-    |
-    v
+  |
+  v
 ExpressionParser
-    |
-    v
+  |
+  v
 OperationFactory
-    |
-    v
-Opération concrète
-    |
-    v
+  |
+  v
+Concrete Operation
+  |
+  v
 Calculator
-    |
-    v
-Résultat
-    |
-    v
-Affichage et historique
+  |
+  v
+Result
+  |
+  v
+Display and History
 ```
 
-L'interface transmet l'expression au parseur. Celui-ci analyse les éléments et détermine l'ordre d'exécution des opérations. La Factory crée les objets nécessaires, puis le calculateur exécute les opérations et le résultat est renvoyé à l'interface.
+The graphical interface sends the expression to the parser. The parser analyzes its components and determines the execution order. The Factory creates the required objects, then the calculator executes the operations and returns the result to the interface.
 
-## Concepts de programmation orientée objet
+## Object-Oriented Programming Concepts
 
-Les différentes opérations héritent d'une classe commune :
+The different operations inherit from a common base class:
 
 ```text
              Operation
@@ -185,48 +186,53 @@ Les différentes opérations héritent d'une classe commune :
    Addition  Multiplication Division
 ```
 
-Cette conception permet d'utiliser le polymorphisme : le calculateur peut travailler avec différentes opérations à travers une interface commune, sans devoir connaître leur implémentation concrète.
+This design makes polymorphism possible: the calculator can work with different operations through a common interface, without needing to know their specific implementations.
 
-Les exceptions personnalisées permettent également de distinguer les erreurs propres à l'application des erreurs générales de Python.
+Custom exceptions also make it possible to distinguish application-specific errors from general Python exceptions.
 
-## Choix techniques
+## Technical Decisions
 
-### Pourquoi un parseur ?
+### Why Use a Parser?
 
-L'utilisation de `eval()` a été envisagée au départ pour évaluer directement les expressions. Cependant, cette approche ne permettait pas de réutiliser naturellement les classes d'opérations et la Factory du projet. Aussi question de sécuriter, il n'est pas conseillé d'utiliser eval().
+The `eval()` function was initially considered to evaluate expressions directly. However, this approach did not naturally allow the reuse of the project's operation classes and Factory.
 
-Un parseur dédié permet de contrôler l'analyse de l'expression et de conserver l'architecture orientée objet.
+From a security perspective, using `eval()` is also not recommended when handling user input.
 
-Il constitue également une occasion d'approfondir des notions importantes : tokenisation, grammaire, récursivité et priorités opératoires.
+A dedicated parser provides better control over expression analysis while preserving the project's object-oriented architecture.
 
-### Pourquoi ne pas utiliser de threads ?
+It also provides an opportunity to explore important programming concepts such as tokenization, grammar, recursion, and operator precedence.
 
-L'utilisation de threads et de mécanismes de synchronisation a été envisagée pendant la conception du projet, mais elle a finalement été écartée(flemme) J'avais un DS sur la POO et threads, j'ai donc voulu me consentrer sur la POO.
+### Why Not Use Threads?
 
-Le projet privilégie donc une architecture simple, adaptée au besoin réel.
+The use of threads and synchronization mechanisms was considered during the project design but ultimately set aside.
 
-## Installation et lancement
+I had an upcoming exam covering OOP and threads, so I decided to focus primarily on Object-Oriented Programming rather than introducing unnecessary complexity.
 
-Depuis la racine du projet, activer l'environnement virtuel :
+The project therefore prioritizes a simple architecture adapted to its actual requirements.
+
+## Installation and Execution
+
+From the project root directory, activate the virtual environment:
 
 ```bash
 source .venv/bin/activate
 ```
 
-Installer les dépendances nécessaires si elles ne sont pas déjà présentes :
+Install the required dependencies if they are not already installed:
 
 ```bash
 pip install customtkinter
 ```
 
-Lancer l'application graphique :
+Launch the graphical application:
 
 ```bash
 python main.py
 ```
-## Compilation en exécutable
 
-Il est possible de compiler la calculatrice en un exécutable Windows (`.exe`) à l'aide de [PyInstaller](https://pyinstaller.org/).
+## Building an Executable
+
+The calculator can be packaged into a Windows executable (`.exe`) using [PyInstaller](https://pyinstaller.org/).
 
 ### Installation
 
@@ -234,81 +240,81 @@ Il est possible de compiler la calculatrice en un exécutable Windows (`.exe`) �
 pip install pyinstaller
 ```
 
-### Génération de l'exécutable
+### Building the Executable
 
-Depuis la racine du projet, exécuter :
+From the project root directory, run:
 
 ```bash
 pyinstaller --noconfirm --clean --windowed --onefile --name "FakeQuantumCalculator" --icon "img/FakeQuantumCalculator.ico" main.py
 ```
 
-Depuis la racine du projet,  pour lancer la calculatrice :
+On Linux, to launch the generated executable:
 
 ```bash
 chmod +x dist/FakeQuantumCalculator
- ./dist/FakeQuantumCalculator
+./dist/FakeQuantumCalculator
 ```
 
-- `--onefile` : génère un exécutable unique.
-- `--windowed` : évite l'ouverture d'une console supplémentaire.
-- `--name` : définit le nom de l'exécutable.
-- `--icon` : définit l'icône de l'application.
+- `--onefile`: Generates a single executable file.
+- `--windowed`: Prevents an additional console window from opening.
+- `--name`: Defines the executable name.
+- `--icon`: Sets the application icon.
 
-L'exécutable généré sera disponible dans le dossier `dist/`.
+The generated executable will be available in the `dist/` directory.
 
-**Remarque :** la compilation pour Windows doit être réalisée sous Windows. Le fichier `.ico` doit exister au chemin indiqué. Il est également recommandé de tester l'exécutable sur une machine où Python n'est pas installé.
+**Note:** Building a Windows executable must be performed on Windows. The `.ico` file must exist at the specified path. It is also recommended to test the executable on a machine without Python installed.
 
-## Aperçu de l'application
+## Application Preview
 
-Voici un aperçu de l'interface graphique de la calculatrice, développée avec Python et CustomTkinter.
+Here is a preview of the calculator's graphical interface, developed with Python and CustomTkinter.
 
-![alt text](img/calculator_screen_exemple.png)
+![Calculator interface](img/calculator_screen_exemple.png)
 
-La capture présente l'interface de calcul, les boutons numériques et opérateurs ainsi que l'historique des calculs.
-
+The screenshot shows the calculation interface, numeric and operator buttons, as well as the calculation history.
 
 ## Tests
 
-Ils permettent de vérifier le comportement des opérations, du calculateur et de l'historique.
+Tests are used to verify the behavior of mathematical operations, the calculator, and the calculation history.
 
-Les tests du parseur peuvent notamment couvrir :
+Parser tests can cover the following cases:
 
-- Les expressions simples
-- Les priorités opératoires
-- Les parenthèses
-- Les expressions mal formées
-- La division par zéro
-- Les opérateurs non pris en charge
+- Simple expressions
+- Operator precedence
+- Parentheses
+- Malformed expressions
+- Division by zero
+- Unsupported operators
 
-## Démarche de développement
+## Development Approach
 
-Ce projet est avant tout un projet d'apprentissage personnel.
+This project is primarily a personal learning project.
 
-La majorité du code a été écrite par moi-même, notamment les opérations mathématiques, les exceptions personnalisées, les services métier et le point d'entrée de l'application.
+Most of the code was written by me, particularly the mathematical operations, custom exceptions, business logic services, and application entry point.
 
-L'interface graphique a également été développée majoritairement par moi-même.
+The graphical interface was also developed mostly independently.
 
-Le parseur d'expressions a, quant à lui, été réalisé avec une aide importante de l'IA. Son fonctionnement général est compris, mais sa logique interne reste un axe de progression : l'objectif est de pouvoir progressivement l'expliquer, le tester et le faire évoluer de manière autonome.
+The expression parser, however, was implemented with significant AI assistance. I understand its overall functionality, but its internal logic remains an area for improvement. My goal is to progressively become able to explain, test, and extend it independently.
 
-L'utilisation de l'IA fait partie de la démarche, mais elle ne remplace pas l'objectif principal : comprendre le code et progresser en programmation.
-Il ne s'agit donc pas de vibe coding. Ce projet m'a demandé 25 heures de travail et de développement, et 80 % du code a été écrit par moi-même.
+AI assistance is part of the development process, but it does not replace the main objective: understanding the code and improving my programming skills.
 
-## Améliorations réalisées et pistes d'évolution
+This is not a vibe-coding project. The development required approximately 25 hours of work, and around 80% of the code was written by me.
 
-- [x] Créer les opérations mathématiques
-- [x] Mettre en place la programmation orientée objet
-- [x] Implémenter le pattern Factory
-- [x] Créer des exceptions personnalisées
-- [x] Développer la version console
-- [x] Créer une interface graphique avec CustomTkinter
-- [x] Ajouter un historique dans l'interface
-- [x] Intégrer un parseur d'expressions
-- [x] Prendre en compte les priorités opératoires
-- [ ] Approfondir et maîtriser le fonctionnement interne du parseur
-- [ ] Renforcer les tests unitaires du parseur
-- [x] Améliorer la validation des expressions et des cas limites
-- [x] Vérifier la cohérence entre les différentes couches applicative
+## Completed Features and Future Improvements
+
+- [x] Implement mathematical operations
+- [x] Set up Object-Oriented Programming
+- [x] Implement the Factory Pattern
+- [x] Create custom exceptions
+- [x] Develop the command-line version
+- [x] Build a graphical interface with CustomTkinter
+- [x] Add calculation history
+- [x] Integrate an expression parser
+- [x] Implement operator precedence
+- [ ] Gain a deeper understanding of the parser's internal implementation
+- [ ] Expand parser unit tests
+- [x] Improve expression validation and edge-case handling
+- [x] Ensure consistency between application layers
 
 ---
 
-Projet personnel réalisé en Python dans une démarche d'apprentissage continu.
+Personal Python project developed as part of a continuous learning journey.
